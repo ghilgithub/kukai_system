@@ -1,0 +1,232 @@
+/* src/app/kukai/[id]/page.module.css */
+
+.splitLayout {
+  display: flex;
+  gap: var(--space-xl);
+  align-items: flex-start;
+  margin-top: var(--space-lg);
+}
+
+.leftCol {
+  flex: 0 0 320px;
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-lg));
+  max-height: calc(100vh - var(--header-height) - var(--space-xl));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.rightCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Admin panel styling */
+.adminPanel {
+  background: var(--color-gold-pale);
+  border: 1px solid var(--color-gold-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.adminTitle {
+  font-size: 1.1rem;
+  color: var(--color-gold);
+  margin-bottom: var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.adminActions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-top: var(--space-md);
+}
+
+/* Vertical haiku card styling */
+.haikuCardVertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 2.2;
+  letter-spacing: 0.15em;
+  padding: var(--space-xl) var(--space-md);
+  background: #fff;
+  border: 1.5px solid var(--color-washi-deeper);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  height: 480px; /* Increased from 380px to hold full haiku in 1 line */
+  white-space: nowrap; /* Guarantee single column */
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.haikuCardVertical:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.verticalHaikuContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 0 0 auto;
+}
+
+.verticalHaikuWrapper {
+  display: flex;
+  flex-direction: row;
+  direction: rtl; /* Right to Left layout */
+  overflow-x: auto; /* Horizontal scroll */
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+  background: var(--color-washi-dark);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-washi-deeper);
+}
+
+/* Haiku display cards (horizontal) */
+.haikuCardHorizontal {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-ink);
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  background: var(--color-washi);
+  border-left: 4px solid var(--color-crimson);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  white-space: nowrap; /* Prevent horizontal haiku wrapping */
+  overflow-x: auto; /* Enable scroll if browser is sized down */
+}
+
+/* Selection Ballots */
+.ballotHeader {
+  border-bottom: 1.5px solid var(--color-washi-deeper);
+  padding-bottom: var(--space-xs);
+  margin-bottom: var(--space-md);
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.ballotItem {
+  margin-bottom: var(--space-md);
+}
+
+.ballotItemLabel {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--color-ink-mid);
+  margin-bottom: var(--space-xs);
+  display: block;
+}
+
+/* Leaderboard */
+.leaderboardGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.leaderboardRow {
+  display: flex;
+  gap: var(--space-lg);
+  background: #ffffff;
+  border: 1px solid var(--color-washi-deeper);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.rankBadge {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--color-crimson);
+  min-width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1.5px dashed var(--color-washi-deeper);
+  padding-right: var(--space-lg);
+}
+
+.haikuTextCol {
+  flex: 1;
+  min-width: 0; /* Prevent flex overflow for nowrap children */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.haikuDetailsCol {
+  flex: 0 0 250px;
+  border-left: 1.5px solid var(--color-washi-deeper);
+  padding-left: var(--space-lg);
+}
+
+/* Comments List */
+.commentList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.commentBubble {
+  background: var(--color-washi);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.commentAuthor {
+  font-weight: bold;
+  color: var(--color-indigo);
+  margin-bottom: 2px;
+}
+
+/* Mobile responsive resets */
+@media (max-width: 768px) {
+  .splitLayout {
+    flex-direction: column;
+  }
+  .leftCol {
+    flex: none;
+    position: static;
+    max-height: none;
+    width: 100%;
+  }
+  .rightCol {
+    width: 100%;
+  }
+  .leaderboardRow {
+    flex-direction: column;
+  }
+  .rankBadge {
+    border-right: none;
+    border-bottom: 1.5px dashed var(--color-washi-deeper);
+    padding-right: 0;
+    padding-bottom: var(--space-sm);
+    justify-content: flex-start;
+  }
+  .haikuDetailsCol {
+    border-left: none;
+    border-top: 1.5px solid var(--color-washi-deeper);
+    padding-left: 0;
+    padding-top: var(--space-sm);
+  }
+}

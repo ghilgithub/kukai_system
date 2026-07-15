@@ -130,3 +130,14 @@ export interface Toast {
   message: string;
   type: ToastType;
 }
+
+// ---- AIプロフィール ----
+
+export interface AIProfile {
+  id: string;
+  name: string;
+  avatar: string;
+  personality: string;
+  commentStyle: string;
+  preferredKeywords: string[];
+}
